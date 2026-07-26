@@ -1,0 +1,19 @@
+version: "3.8"                                                                          
+
+services:
+  syncthing:                                                               
+    image: ghcr.io/linuxserver/syncthing:2.1.2                                   
+    container_name: syncthing
+    restart: always                                                        
+    ports:                                                                   
+      - 8384:8384               # Web UI
+      - 22000:22000/tcp         # TCP discovery/relay                        
+      - 22000:22000/udp         # UDP discovery/relay                        
+      - 21027:21027/udp         # LAN broadcast
+    environment:                                                             
+      PUID: 1024
+      PGID: 100                                                              
+      TZ: Europe/Berlin                                                 
+    volumes:
+      - /volume1/docker/syncthing/config:/config                             
+      - /volume1/sync:/data1
